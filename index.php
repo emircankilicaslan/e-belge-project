@@ -24,6 +24,10 @@ if ($activeTab === 'sales') {
 
 // Özet istatistikleri hesapla
 $summary = $invoiceAPI->getSummary($currentUser->vkn);
+$ayAdlari = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+             'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+[$ozetYili, $ozetAyi] = explode('-', $summary['month']);
+$ozetDonemi = $ayAdlari[(int) $ozetAyi - 1] . ' ' . $ozetYili;
 
 // Toplam sayfa sayısını hesapla
 $totalPages = (int)ceil($total / $perPage);
@@ -91,7 +95,7 @@ function formatDate(string $date): string {
         <div class="card card--green">
             <div class="card-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
             <div class="card-info">
-                <span class="card-label">Bu Ay Satış</span>
+                <span class="card-label"><?= $ozetDonemi ?> Satış</span>
                 <span class="card-value"><?= formatCurrency($summary['monthlySales']) ?></span>
                 <span class="card-sub"><?= $summary['monthlySalesCount'] ?> fatura</span>
             </div>
@@ -101,7 +105,7 @@ function formatDate(string $date): string {
         <div class="card card--blue">
             <div class="card-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
             <div class="card-info">
-                <span class="card-label">Bu Ay Alış</span>
+                <span class="card-label"><?= $ozetDonemi ?> Alış</span>
                 <span class="card-value"><?= formatCurrency($summary['monthlyPurchase']) ?></span>
                 <span class="card-sub"><?= $summary['monthlyPurchaseCount'] ?> fatura</span>
             </div>

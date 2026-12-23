@@ -4,8 +4,9 @@ declare(strict_types=1);
 /**
  * Bir faturadan sadeleştirilmiş UBL-TR (UBL 2.1) XML üretir.
  *
- * Not: Demo amaçlıdır. Fatura satırları, dijital imza (XAdES) ve GİB şema doğrulaması
- * yoktur; üretimde GİB onaylı entegratör bileşenleri kullanılmalıdır.
+ * Not: Demo amaçlıdır. Veride kalem bilgisi olmadığından UBL'nin zorunlu tuttuğu satır, fatura
+ * toplamını taşıyan tek bir özet satırdır. Dijital imza (XAdES) ve GİB şema doğrulaması yoktur;
+ * üretimde GİB onaylı entegratör bileşenleri kullanılmalıdır.
  */
 final class InvoiceXml
 {
@@ -50,6 +51,7 @@ final class InvoiceXml
         $this->cbc($root, 'IssueDate', (string) $inv['date']);
         $this->cbc($root, 'InvoiceTypeCode', 'SATIS');
         $this->cbc($root, 'DocumentCurrencyCode', $currency);
+        $this->cbc($root, 'LineCountNumeric', '1');
 
         $mine   = ['name' => $self->companyName, 'vkn' => $self->vkn];
         $theirs = ['name' => (string) $inv['partyName'], 'vkn' => (string) $inv['partyVkn']];
@@ -72,6 +74,13 @@ final class InvoiceXml
         $this->amount($total, 'TaxExclusiveAmount', (float) $inv['subtotal'], $currency);
         $this->amount($total, 'TaxInclusiveAmount', (float) $inv['total'], $currency);
         $this->amount($total, 'PayableAmount', (float) $inv['total'], $currency);
+
+        $line = $this->cac($root, 'InvoiceLine');
+        $this->cbc($line, 'ID', '1');
+        $this->cbc($line, 'InvoicedQuantity', '1')->setAttribute('unitCode', 'C62'); // C62: adet
+        $this->amount($line, 'LineExtensionAmount', (float) $inv['subtotal'], $currency);
+        $this->cbc($this->cac($line, 'Item'), 'Name', 'Fatura toplamı');
+        $this->amount($this->cac($line, 'Price'), 'PriceAmount', (float) $inv['subtotal'], $currency);
 
         return $this->doc->saveXML() ?: '';
     }

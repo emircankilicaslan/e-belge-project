@@ -223,19 +223,23 @@ class InvoiceAPI
      * Dashboard özet istatistiklerini hesapla.
      * Gerçek uygulamada bu veriler veritabanı sorgularından gelir.
      */
-    public function getSummary(string $vkn): array
+    public function getSummary(string $vkn, ?string $month = null): array
     {
+        // Ay verilmezse en son faturanın ayı özetlenir (demo verisi sabit tarihlidir).
+        $month ??= substr(max(array_column(array_merge($this->demoSales, $this->demoPurchases), 'date')), 0, 7);
+        $inMonth = fn($i) => str_starts_with($i['date'], $month . '-');
+
         // Kabul edilen satışlar (yalnızca TRY; farklı para birimleri toplanmaz)
         $monthlySales = array_filter(
             $this->demoSales,
-            fn($i) => $i['status'] === 'ACCEPTED' && $i['currency'] === 'TRY'
+            fn($i) => $inMonth($i) && $i['status'] === 'ACCEPTED' && $i['currency'] === 'TRY'
         );
         $salesTotal = array_sum(array_column($monthlySales, 'total'));
 
-        // Bu ay kabul edilen alışları topla
+        // Aynı ayda kabul edilen alışları topla
         $monthlyPurchases = array_filter(
             $this->demoPurchases,
-            fn($i) => $i['status'] === 'ACCEPTED' && $i['currency'] === 'TRY'
+            fn($i) => $inMonth($i) && $i['status'] === 'ACCEPTED' && $i['currency'] === 'TRY'
         );
         $purchaseTotal = array_sum(array_column($monthlyPurchases, 'total'));
 
@@ -249,6 +253,7 @@ class InvoiceAPI
         $vatBalance  = $purchaseVat - $salesVat;   // Pozitif: iade hakkı
 
         return [
+            'month'                => $month,
             'monthlySales'         => $salesTotal,
             'monthlySalesCount'    => count($monthlySales),
             'monthlyPurchase'      => $purchaseTotal,
