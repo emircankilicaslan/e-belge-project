@@ -58,6 +58,16 @@ final class InvoiceAPITest extends TestCase
         $this->assertNull($this->api->getInvoiceByUUID('INV-2024-S999'));
     }
 
+    public function testSummaryCountsOnlyTheRequestedMonth(): void
+    {
+        $this->assertSame('2024-11', $this->api->getSummary('1')['month']);
+
+        $s = $this->api->getSummary('1', '2024-10');
+        $this->assertEqualsWithDelta(0.0, $s['monthlySales'], 0.001);
+        $this->assertSame(0, $s['monthlyPurchaseCount']);
+        $this->assertSame(2, $s['pendingCount']); // bekleyenler aya bağlı değildir
+    }
+
     /** Farklı para birimleri (EUR ihracat faturası) TL toplamına karıştırılmamalı. */
     public function testSummaryOnlySumsTryInvoices(): void
     {

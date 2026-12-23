@@ -59,6 +59,16 @@ final class InvoiceXmlTest extends TestCase
         $this->assertSame('0.00', $x->evaluate('string(//cac:TaxTotal/cbc:TaxAmount)'));
     }
 
+    /** UBL en az bir InvoiceLine ister; satır tutarı belge ara toplamına eşit olmalı. */
+    public function testHasSummaryInvoiceLine(): void
+    {
+        $x = $this->xpath(InvoiceXml::build($this->invoice('INV-2024-S001'), $this->me));
+        $this->assertSame(1, $x->query('/inv:Invoice/cac:InvoiceLine')->length);
+        $this->assertSame('1', $x->evaluate('string(/inv:Invoice/cbc:LineCountNumeric)'));
+        $this->assertSame('50000.00', $x->evaluate('string(//cac:InvoiceLine/cbc:LineExtensionAmount)'));
+        $this->assertSame('50000.00', $x->evaluate('string(//cac:InvoiceLine/cac:Price/cbc:PriceAmount)'));
+    }
+
     public function testEArsivUsesEArsivProfile(): void
     {
         $x = $this->xpath(InvoiceXml::build($this->invoice('INV-2024-S002'), $this->me));
