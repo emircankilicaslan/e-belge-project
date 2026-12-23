@@ -24,7 +24,7 @@ GİB (Gelir İdaresi Başkanlığı) tarafından yetkilendirilmiş özel entegra
 - 🛒 **Alış Faturaları** — Tedarikçilerden gelen alış faturalarını listeler
 - 🔍 **Gelişmiş Filtreleme** — Tarih aralığı, belge tipi, durum ve metin araması
 - 👁️ **AJAX Detay Modal** — Fatura detaylarını sayfa yenilemeden görüntüler
-- 🧾 **UBL-TR XML İndirme** — Sunucuda üretilen sadeleştirilmiş UBL 2.1 XML (satır ve imza yok; e-İrsaliye için üretilmez)
+- 🧾 **UBL-TR XML İndirme** — Sunucuda üretilen sadeleştirilmiş UBL 2.1 XML (kalem yerine tek özet satır, imza yok; e-İrsaliye için üretilmez)
 - 🖨️ **Yazdırılabilir Fatura / PDF** — Yazdırılabilir görünüm; tarayıcıdan "PDF olarak kaydet" ile PDF alınır (demo, yasal e-Fatura görseli değildir)
 - 📱 **Responsive Tasarım** — Mobil uyumlu arayüz
 - 🔒 **Girdi Doğrulama ve XSS Koruması** — Sorgu parametreleri beyaz listeyle doğrulanır, çıktılar kaçışlanır, güvenlik başlıkları gönderilir
