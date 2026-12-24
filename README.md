@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/emircankilicaslan/e-belge-project/actions/workflows/ci.yml/badge.svg) ![Lisans: MIT](https://img.shields.io/badge/Lisans-MIT-green.svg)
 
-PHP ve JavaScript ile geliştirilmiş, GİB (Gelir İdaresi Başkanlığı) özel entegratörlük altyapısına uygun **e-Fatura / e-Arşiv** alış-satış fatura yönetim uygulaması.
+PHP ve JavaScript ile geliştirilmiş **e-Fatura / e-Arşiv** alış-satış fatura yönetimi **demosu**. GİB veya özel entegratör bağlantısı yoktur; veriler simülasyondur.
 
 ![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
