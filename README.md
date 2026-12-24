@@ -111,7 +111,7 @@ Hatalar varsayılan olarak ekrana yazılmaz; geliştirme için `APP_DEBUG=1` ort
 
 ```bash
 composer install
-vendor/bin/phpunit     # 25 test
+vendor/bin/phpunit     # 27 test
 ```
 
 Testler; girdi doğrulama (dizi enjeksiyonu, geçersiz tarih/UUID), filtreleme/sayfalama, Türkçe karakterli arama, özet hesapları ve UBL XML üretimini (iyi biçimlilik, taraf yönü, tutar/para birimi, özel karakter kaçışı) kapsar. GitHub Actions, PHP 8.2 ve 8.3'te sözdizimi denetimi ve testleri her push'ta çalıştırır.
