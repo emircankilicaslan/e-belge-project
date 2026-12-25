@@ -77,9 +77,6 @@ function formatDate(string $date): string {
             <strong><?= htmlspecialchars($currentUser->companyName) ?></strong>
             <small>VKN: <?= htmlspecialchars($currentUser->vkn) ?></small>
         </div>
-        <a href="logout.php" class="btn-logout" title="Çıkış Yap">
-            <i class="fa-solid fa-right-from-bracket"></i>
-        </a>
     </div>
 </header>
 
